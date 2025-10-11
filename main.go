@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/stuwert/femProject/internal/app"
+	"github.com/stuwert/femProject/internal/routes"
 )
 
 func main() {
@@ -25,12 +26,13 @@ func main() {
 		panic(err)
 	}
 
-	app.Logger.Println("we are running our app")
 
-	http.HandleFunc("/health", HealthCheck)
+	r := routes.SetupRoutes(app)
+	app.Logger.Println("we are running our app")
 
 	server := &http.Server{
 		Addr:         fmt.Sprintf(":%d", port),
+		Handler: 			r,
 		IdleTimeout:  time.Minute,
 		ReadTimeout:  10 * time.Second,
 		WriteTimeout: 30 * time.Second,
